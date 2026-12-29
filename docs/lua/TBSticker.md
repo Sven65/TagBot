@@ -2,14 +2,14 @@
 
  Wrapper for [`serenity::model::sticker::Sticker`]
 # Attributes
-- id :: TBStickerId
-- pack_id :: TBStickerPackId?
+- id :: [TBStickerId](./TBStickerId.md)
+- pack_id :: [TBStickerPackId?](./TBStickerPackId.md)
 - name :: String
 - description :: String?
 - tags :: array[String]
-- kind :: TBStickerType
-- format_type :: TBStickerFormatType
+- kind :: [TBStickerType](./TBStickerType.md)
+- format_type :: [TBStickerFormatType](./TBStickerFormatType.md)
 - available :: bool
-- guild_id :: TBGuildId?
-- user :: TBUser?
+- guild_id :: [TBGuildId?](./TBGuildId.md)
+- user :: [TBUser?](./TBUser.md)
 - sort_value :: u16?

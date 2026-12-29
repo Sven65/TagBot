@@ -5,9 +5,9 @@
 
  lmao
 # Attributes
-- id :: TBChannelId
-- category :: TBChannelCategory?
+- id :: [TBChannelId](./TBChannelId.md)
+- category :: [TBChannelCategory?](./TBChannelCategory.md)
 - is_nsfw :: bool
-- private :: TBPrivateChannel?
-- guild :: TBGuildChannel?
+- private :: [TBPrivateChannel?](./TBPrivateChannel.md)
+- guild :: [TBGuildChannel?](./TBGuildChannel.md)
 - position :: u16?

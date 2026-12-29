@@ -114,12 +114,12 @@ This module is requireable as `embed`.
 
 ## Functions
 
-## new() -> TBEmbed
+## new() -> [TBEmbed](./TBEmbed.md)
 
 Creates a new embed
 
 
 
 ### Return Values
-- :: TBEmbed | The new embed
+- :: [TBEmbed](./TBEmbed.md) | The new embed
 
