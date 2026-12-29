@@ -30,7 +30,7 @@ This module is requireable as `timestamp`.
 
 ## Functions
 
-## new(params,params.secs) -> TBTimestamp
+## new(params,params.secs) -> [TBTimestamp](./TBTimestamp.md)
 
 Creates a new timestamp
 
@@ -40,5 +40,5 @@ Creates a new timestamp
 
 
 ### Return Values
-- :: TBTimestamp | The new timestamp
+- :: [TBTimestamp](./TBTimestamp.md) | The new timestamp
 

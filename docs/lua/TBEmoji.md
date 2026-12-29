@@ -3,9 +3,9 @@
 # Attributes
 - animated :: bool
 - available :: bool
-- id :: TBEmojiId
+- id :: [TBEmojiId](./TBEmojiId.md)
 - name :: &str
 - managed :: bool
 - require_colons :: bool
-- roles :: array[TBRoleId]
-- user :: TBUser?
+- roles :: array[[TBRoleId](./TBRoleId.md)]
+- user :: [TBUser?](./TBUser.md)

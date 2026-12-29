@@ -3,12 +3,12 @@
  Wrapper for [`serenity::model::prelude::UserId`]
 # Methods
 
-## resolve() -> TBUser
+## resolve() -> [TBUser](./TBUser.md)
 
 Resolves the ID to a user.
 
 
 
 ### Return Values
-- :: TBUser | A discord user
+- :: [TBUser](./TBUser.md) | A discord user
 

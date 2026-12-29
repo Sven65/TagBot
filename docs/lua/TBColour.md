@@ -22,7 +22,7 @@ This module is requireable as `colour`.
 
 ## Functions
 
-## new(params) -> TBColour
+## new(params) -> [TBColour](./TBColour.md)
 
 Creates a new colour
 
@@ -31,9 +31,9 @@ Creates a new colour
 
 
 ### Return Values
-- :: TBColour | The new colour
+- :: [TBColour](./TBColour.md) | The new colour
 
-## from_rgb(r,g,b) -> TBColour
+## from_rgb(r,g,b) -> [TBColour](./TBColour.md)
 
 Creates a new colour with rgb values
 
@@ -44,5 +44,5 @@ Creates a new colour with rgb values
 
 
 ### Return Values
-- :: TBColour | The new colour
+- :: [TBColour](./TBColour.md) | The new colour
 

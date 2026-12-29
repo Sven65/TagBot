@@ -337,7 +337,9 @@ fn generate_class_doc(tokens: TokenStream) -> DocTitle {
 	DocTitle { title, note: docs }
 }
 
-thread_local!(static CURRENT_DOC: RefCell<HashMap<String, Document>> = RefCell::new(HashMap::new()));
+type Documents = HashMap<String, Document>;
+
+thread_local!(static CURRENT_DOC: RefCell<Documents> = RefCell::new(HashMap::new()));
 
 pub fn lua_doc_generator(args: TokenStream, tokens: TokenStream) -> TokenStream {
 	let should_generate = match env::var("GENERATE_DOCS") {
@@ -487,7 +489,7 @@ pub fn lua_doc_generator(args: TokenStream, tokens: TokenStream) -> TokenStream 
 		let borrowed = doc.borrow();
 
 		borrowed.iter().for_each(|(name, b)| {
-			let generated_md = generate_markdown(b);
+			let generated_md = generate_markdown(b, &borrowed);
 
 			let dir_path = "docs/lua";
 			let path = format!("{}/{}.md", dir_path, name);
