@@ -5,14 +5,25 @@ use super::comments::Annotation;
 #[derive(Debug)]
 pub struct Method {
 	pub desc: Vec<Annotation>,
+	pub errors: Vec<String>,
 	pub params: IndexMap<String, Annotation>,
 	pub returns: Annotation,
 }
 
 impl From<&Vec<Annotation>> for Method {
 	fn from(annotations: &Vec<Annotation>) -> Self {
-		let mut method =
-			Self { desc: Vec::new(), params: IndexMap::new(), returns: Annotation::None };
+		let mut method = Self {
+			desc: Vec::new(),
+			errors: annotations
+				.iter()
+				.filter_map(|annot| match annot {
+					Annotation::Error(message) => Some(message.clone()),
+					_ => None,
+				})
+				.collect(),
+			params: IndexMap::new(),
+			returns: Annotation::None,
+		};
 
 		method.desc = annotations
 			.iter()

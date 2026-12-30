@@ -98,6 +98,14 @@ pub fn write_method(stream: &mut Vec<u8>, name: &String, method: &Method) {
 		writeln!(stream, "### Return Values").unwrap();
 		write_returns(stream, &method.returns);
 	}
+
+	if !method.errors.is_empty() {
+		writeln!(stream, "### Errors").unwrap();
+		for message in &method.errors {
+			writeln!(stream, "- {}", message).unwrap();
+		}
+		writeln!(stream).unwrap();
+	}
 }
 
 fn write_attribute(stream: &mut Vec<u8>, attribute: &Attribute) {
@@ -166,4 +174,32 @@ pub fn generate_markdown(doc: &Document) -> String {
 	let string = String::from_utf8(stream).unwrap();
 
 	string
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+	use crate::luadoc::comments::parse_comment_line;
+
+	fn render(lines: &[&str]) -> String {
+		let annotations = lines
+			.iter()
+			.filter_map(|line| parse_comment_line(&line.to_string()))
+			.collect::<Vec<_>>();
+		let mut output = Vec::new();
+		write_method(&mut output, &String::from("format"), &Method::from(&annotations));
+		String::from_utf8(output).unwrap()
+	}
+
+	#[test]
+	fn renders_errors_in_source_order() {
+		let text = render(&["@method", "@error Invalid format.", "@error Missing value."]);
+		assert!(text.contains("### Errors\n- Invalid format.\n- Missing value.\n"));
+	}
+
+	#[test]
+	fn omits_empty_error_sections() {
+		assert_eq!(render(&["@method", "@error", "@error   "]), render(&["@method"]));
+		assert!(!render(&["@method"]).contains("### Errors"));
+	}
 }
