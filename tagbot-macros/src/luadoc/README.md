@@ -5,7 +5,7 @@ Macro for generating LuaDoc files.
 ## Todo:
 
 - [ ] Doc generation for Requireable (user_require)
-- [ ] Doc comments for errors
+- [x] Doc comments for errors
 - [ ] Document generation for TBGuildWelcomeChannelEmoji index
 - [ ] Parsing of comments inside match statements of index
   - Should be treated as a desc of the attribute
@@ -54,7 +54,9 @@ impl UserData for TBChannelCategory {
 
 Will parse comments for luadoc-ish comments.
 
-Currently implements `@method`, `@param`, `@return` and `@doc`.
+Currently implements `@method`, `@param`, `@return`, `@error` and `@desc`.
+
+Use one `@error` line per failure case. Nonempty messages appear in order under Errors.
 
 #### Usage
 
@@ -68,6 +70,7 @@ impl UserData for TBTimestamp {
 		/// @method
 		/// @param {string} value The [format string](https://docs.rs/chrono/latest/chrono/format/strftime/index.html) to use when formatting
 		/// @return {string} Formatted timestamp
+		/// @error The format string is invalid.
 		methods.add_method("format", |ctx, this, value: String| {
 			let time = Utc.timestamp(this.unix_timestamp(), 0);
 

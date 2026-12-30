@@ -61,6 +61,7 @@ pub enum Annotation {
 	ReturnParam(ParamValueAnnotation),
 	ReturnTable(TableAnnotation),
 	Description(String),
+	Error(String),
 	Table(TableAnnotation),
 	None,
 }
@@ -73,7 +74,7 @@ impl Annotation {
 			Annotation::Param(param) => Some(param.typ.clone()),
 			Annotation::ReturnParam(param) => Some(param.typ.clone()),
 			Annotation::Return(ret) => Some(ret.typ.clone()),
-			Annotation::Description(_) => None,
+			Annotation::Description(_) | Annotation::Error(_) => None,
 			Annotation::Table(tbl) => Some(tbl.typ.clone()),
 			Annotation::ReturnTable(tbl) => Some(tbl.typ.clone()),
 			Annotation::None => None,
@@ -88,6 +89,7 @@ impl Annotation {
 			Annotation::Return(_) => "return",
 			Annotation::ReturnParam(_) => "returnparam",
 			Annotation::Description(_) => "desc",
+			Annotation::Error(_) => "error",
 			Annotation::Table(_) => "table",
 			Annotation::ReturnTable(_) => "returntable",
 			Annotation::None => "none",
@@ -482,6 +484,10 @@ pub fn parse_comment_line(line: &String) -> Option<Annotation> {
 
 	match annotation_type.unwrap().as_str() {
 		"desc" => Some(parse_desc(line)),
+		"error" => parse_simple_annotation(line)
+			.map(|(_, text)| text.trim().to_owned())
+			.filter(|text| !text.is_empty())
+			.map(Annotation::Error),
 		"param" => Some(parse_param(line)),
 		"return" => Some(parse_return(line)),
 		"method" => Some(Annotation::Method),
